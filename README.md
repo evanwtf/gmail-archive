@@ -129,7 +129,7 @@ To actually start over:
 
 ```bash
 docker compose down -v      # -v is the part that matters
-sudo rm -rf ./data/* "$GMAIL_ARCHIVE_BLOB_HOST_PATH"/*
+sudo rm -rf ./data/* "${GMAIL_ARCHIVE_BLOB_HOST_PATH:?}"/*
 docker compose up -d postgres
 docker compose run --rm web migrate
 docker compose --profile ingest run --rm ingest "/mbox/All.mbox"
